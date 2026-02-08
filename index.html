@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shobi </title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#ffeef2;
+  overflow:hidden;
+}
+
+/*  HEARTS — GUARANTEED VISIBLE */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:rise 6s linear forwards;
+  z-index:9999;
+  pointer-events:none;
+}
+@keyframes rise{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* PAGE */
+.page{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:12px;
+}
+
+/* IMAGE — NEVER BROKEN */
+.img-wrap{
+  width:100%;
+  max-width:360px;
+  height:45vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:12px;
+}
+.img-wrap img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  gap:14px;
+  margin-top:10px;
+}
+button{
+  padding:12px 22px;
+  font-size:18px;
+  border:none;
+  border-radius:28px;
+}
+#yes{background:#ff4d79;color:#fff}
+#no{background:#777;color:#fff}
+
+/* PAGE 2 */
+#page2{display:none;}
+.envelope{
+  width:240px;
+  height:160px;
+  background:#ff8fab;
+  border-radius:10px;
+  position:relative;
+  margin-top:10px;
+}
+.flap{
+  position:absolute;
+  top:0;
+  width:100%;
+  height:50%;
+  background:#ff6f91;
+  clip-path:polygon(0 0,50% 100%,100% 0);
+  animation:open 1.2s forwards;
+  transform-origin:top;
+}
+@keyframes open{
+  to{transform:rotateX(180deg);}
+}
+.letter{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  width:220px;
+  height:120px;
+  background:#fff;
+  border-radius:8px;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div class="img-wrap">
+    <img src="page1.jpg" alt="Photo 1">
+  </div>
+  <h2>Hey Shobi </h2>
+  <p>Will you be my Valentine? </p>
+
+  <div class="buttons">
+    <button id="yes">Yes </button>
+    <button id="no">No </button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="img-wrap">
+    <img src="page2.jpg" alt="Photo 2">
+  </div>
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <strong>Dear Shobi </strong><br>
+      You made Vinoth<br>
+      very very happy 
+    </div>
+  </div>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+/*  HEART SPAWN — SIMPLE & SAFE */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+
+/*  NO BUTTON TEXT + MOVE */
+const noBtn=document.getElementById("no");
+const msgs=[
+  "Are you sure? ",
+  "Think again ",
+  "Pleaseee ",
+  "Last chance "
+];
+let idx=0;
+
+noBtn.onclick=()=>{
+  noBtn.innerText=msgs[idx];
+  idx=(idx+1)%msgs.length;
+  noBtn.style.transform=`translate(${Math.random()*80-40}px,${Math.random()*60-30}px)`;
+};
+
+/* YES */
+document.getElementById("yes").onclick=()=>{
+  page1.style.display="none";
+  page2.style.display="flex";
+  document.getElementById("music").play().catch(()=>{});
+};
+</script>
+
+</body>
+</html>
